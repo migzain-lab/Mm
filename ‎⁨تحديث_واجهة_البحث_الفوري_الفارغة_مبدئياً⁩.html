@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مملكة الصيانة | دليل توافقات قطع صيانة الموبايل</title>
+    <!-- خط Cairo العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        gold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 6px 24px -4px rgba(30, 64, 175, 0.08)',
+                        'card': '0 2px 12px -2px rgba(15, 23, 42, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* تأثير ظهور ناعم للبطاقات */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeInUp 0.22s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-[#f4f7fc] dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- ================= الهيدر العلوي ================= -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <!-- شعار وهوية مملكة الصيانة -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-royal-800 to-royal-600 flex items-center justify-center text-gold-400 shadow-md shadow-royal-800/25 border border-gold-400/40 shrink-0">
+                    <i data-lucide="crown" class="w-6 h-6"></i>
+                </div>
+                <div class="leading-tight truncate">
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-black text-royal-800 dark:text-white tracking-tight">مملكة الصيانة</h1>
+                        <span class="hidden sm:inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-gold-100 dark:bg-gold-500/20 text-gold-600 dark:text-gold-400 border border-gold-400/40">
+                            <i data-lucide="git-compare" class="w-3 h-3"></i>
+                            دليل التوافقات
+                        </span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">توافقات الشاشات والبطاريات والفلاتات</p>
+                </div>
+            </div>
+
+            <!-- أزرار التحكم السريعة -->
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- زر تبديل الوضع الليلي / النهاري -->
+                <button onclick="toggleTheme()" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-gold-400 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 transition border border-slate-200/70 dark:border-slate-700" title="تبديل الوضع الليلي والنهاري">
+                    <i data-lucide="moon" id="theme-icon" class="w-5 h-5"></i>
+                </button>
+
+                <!-- زر التبديل بين وضع العرض ولوحة التحكم -->
+                <button onclick="toggleMode()" id="mode-switch-btn" class="h-10 px-3.5 sm:px-4 rounded-xl bg-gradient-to-l from-royal-800 to-royal-600 hover:from-royal-900 hover:to-royal-700 text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-md shadow-royal-800/20 transition active:scale-95">
+                    <i data-lucide="shield-check" id="mode-switch-icon" class="w-4 h-4 text-gold-400"></i>
+                    <span id="mode-switch-label">لوحة التحكم</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= المحتوى الرئيسي ================= -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-5 space-y-5">
+
+        <!-- ========================================================= -->
+        <!-- 1. واجهة التوافقات العامة (للزبائن والفنيين) -->
+        <!-- ========================================================= -->
+        <section id="public-view" class="space-y-4">
+            <!-- شريط البحث الذكي -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 shadow-soft border border-slate-200/80 dark:border-slate-800 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-sm sm:text-base font-extrabold text-royal-800 dark:text-white flex items-center gap-2">
+                        <i data-lucide="zap" class="w-4 h-4 text-gold-500"></i>
+                        بحث فوري لحظي عن أي موديل أو رمز قطعة
+                    </h2>
+                    <span id="public-results-count" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-royal-50 dark:bg-royal-900/50 text-royal-700 dark:text-gold-400 border border-royal-100 dark:border-royal-800">
+                        0 نتيجة
+                    </span>
+                </div>
+
+                <div class="relative z-20" id="instant-search-wrapper">
+                    <i data-lucide="search" class="w-5 h-5 text-royal-600 dark:text-gold-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input type="text" id="public-search" autocomplete="off" oninput="onInstantSearchInput()" onfocus="onInstantSearchInput()" placeholder="اكتب أول حرف فقط... مثال: a12، A 12، BN57، Redmi 9A، Note 10، Y6p..." class="w-full bg-slate-50 dark:bg-slate-800/80 border-2 border-royal-200 dark:border-slate-700 rounded-2xl py-3.5 pr-12 pl-11 text-sm sm:text-base font-bold focus:outline-none focus:ring-4 focus:ring-gold-500/25 focus:border-gold-500 transition placeholder:text-slate-400 shadow-inner">
+                    <button id="public-search-clear" onclick="clearPublicSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl bg-slate-200/90 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-red-100 hover:text-red-600 transition" title="مسح البحث">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+
+                    <!-- قائمة الاقتراحات المنسدلة الفورية (Live Dropdown) -->
+                    <div id="live-dropdown" class="hidden absolute top-full right-0 left-0 mt-2 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 z-50">
+                        <!-- تُملأ لحظياً عند الكتابة -->
+                    </div>
+                </div>
+
+                <!-- تصفية حسب نوع القطعة -->
+                <div class="space-y-1.5">
+                    <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">نوع القطعة:</p>
+                    <div id="public-type-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <!-- تُملأ برمجياً -->
+                    </div>
+                </div>
+
+                <!-- تصفية حسب الماركة -->
+                <div class="space-y-1.5">
+                    <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">الماركة:</p>
+                    <div id="public-brand-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <!-- تُملأ برمجياً -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة بطاقات التوافقات -->
+            <div id="public-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- تُملأ برمجياً عند وجود نص بحث فقط -->
+            </div>
+
+            <!-- رسالة ترحيبية نظيفة عند كون البحث فارغاً -->
+            <div id="public-welcome" class="text-center py-14 px-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft space-y-4">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-royal-800 to-royal-600 text-gold-400 flex items-center justify-center shadow-md border border-gold-400/40">
+                    <i data-lucide="search" class="w-8 h-8"></i>
+                </div>
+                <div class="space-y-1 max-w-lg mx-auto">
+                    <h3 class="text-base sm:text-lg font-black text-royal-800 dark:text-white">دليل توافقات مملكة الصيانة</h3>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">
+                        ابدأ بكتابة موديل الجهاز أو رمز الشاشة/البطارية في شريط البحث لإظهار التوافقات فوراً
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                    <span class="text-[11px] font-bold text-slate-400">أمثلة سريعة:</span>
+                    <button type="button" onclick="applyQuickSearch('A8 2018')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-royal-50 dark:bg-royal-900/50 text-royal-800 dark:text-gold-400 border border-royal-200 dark:border-royal-800 hover:bg-gold-500 hover:text-slate-950 transition">A8 2018</button>
+                    <button type="button" onclick="applyQuickSearch('G973F')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-royal-50 dark:bg-royal-900/50 text-royal-800 dark:text-gold-400 border border-royal-200 dark:border-royal-800 hover:bg-gold-500 hover:text-slate-950 transition">G973F</button>
+                    <button type="button" onclick="applyQuickSearch('iPhone')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-royal-50 dark:bg-royal-900/50 text-royal-800 dark:text-gold-400 border border-royal-200 dark:border-royal-800 hover:bg-gold-500 hover:text-slate-950 transition">iPhone</button>
+                    <button type="button" onclick="applyQuickSearch('X6820')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-royal-50 dark:bg-royal-900/50 text-royal-800 dark:text-gold-400 border border-royal-200 dark:border-royal-800 hover:bg-gold-500 hover:text-slate-950 transition">X6820</button>
+                </div>
+            </div>
+
+            <!-- حالة عدم وجود نتائج -->
+            <div id="public-empty" class="hidden text-center py-14 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/70 dark:border-slate-800 shadow-card">
+                <i data-lucide="search-x" class="w-12 h-12 text-slate-300 dark:text-slate-600 mx-auto mb-3"></i>
+                <p class="text-sm font-extrabold text-slate-600 dark:text-slate-300">لا توجد توافقات مطابقة لبحثك</p>
+                <p class="text-xs font-semibold text-slate-400 mt-1">جرّب كتابة رقم الموديل فقط مثل A12 أو مسح الفلاتر</p>
+                <button onclick="resetPublicFilters()" class="mt-4 px-4 py-2 rounded-xl bg-royal-50 dark:bg-royal-900/40 text-royal-700 dark:text-gold-400 text-xs font-extrabold border border-royal-200 dark:border-royal-800 hover:bg-royal-100 transition">
+                    إعادة ضبط البحث والفلاتر
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. لوحة التحكم (Admin Dashboard) -->
+        <!-- ========================================================= -->
+        <section id="admin-view" class="hidden space-y-5">
+            <!-- شريط علوي للوحة التحكم -->
+            <div class="bg-gradient-to-l from-royal-900 via-royal-800 to-royal-700 rounded-3xl p-5 text-white shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-royal-600/50">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-xl bg-gold-500/20 border border-gold-400/40 flex items-center justify-center text-gold-400">
+                            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                        </span>
+                        <h2 class="text-lg font-black">لوحة تحكم التوافقات</h2>
+                    </div>
+                    <p class="text-xs text-blue-100/80 font-semibold mt-1">إضافة، تعديل، حذف، وتصدير توافقات متجر مملكة الصيانة مع حفظ فوري في المتصفح.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openCompatModal()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-slate-900 text-xs sm:text-sm font-black flex items-center gap-1.5 shadow-md transition active:scale-95">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        إضافة توافق جديد
+                    </button>
+                    <button onclick="logoutAdmin()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center gap-1.5 border border-white/20 transition">
+                        <i data-lucide="lock" class="w-4 h-4 text-gold-400"></i>
+                        قفل اللوحة
+                    </button>
+                </div>
+            </div>
+
+            <!-- بطاقات الإحصائيات السريعة -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-card border border-slate-200/70 dark:border-slate-800 flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-royal-50 dark:bg-royal-900/50 text-royal-700 dark:text-blue-300 flex items-center justify-center shrink-0">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">إجمالي التوافقات</p>
+                        <p id="stat-total" class="text-xl font-black text-royal-800 dark:text-white">0</p>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-card border border-slate-200/70 dark:border-slate-800 flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-300 flex items-center justify-center shrink-0">
+                        <i data-lucide="smartphone" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">توافقات الشاشات</p>
+                        <p id="stat-screens" class="text-xl font-black text-blue-600 dark:text-blue-400">0</p>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-card border border-slate-200/70 dark:border-slate-800 flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gold-50 dark:bg-amber-900/30 text-gold-600 dark:text-gold-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="battery-charging" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">توافقات البطاريات</p>
+                        <p id="stat-batteries" class="text-xl font-black text-gold-600 dark:text-gold-400">0</p>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-card border border-slate-200/70 dark:border-slate-800 flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">فلاتات وقطع أخرى</p>
+                        <p id="stat-others" class="text-xl font-black text-emerald-600 dark:text-emerald-400">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أدوات إدارة البيانات والنسخ الاحتياطي -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 shadow-card border border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center gap-2.5">
+                <button onclick="exportJSON()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-royal-50 dark:hover:bg-royal-900/40 text-royal-800 dark:text-blue-300 text-xs font-extrabold flex items-center gap-1.5 border border-slate-200 dark:border-slate-700 transition">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    تصدير JSON (نسخة احتياطية)
+                </button>
+                <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold flex items-center gap-1.5 border border-slate-200 dark:border-slate-700 transition">
+                    <i data-lucide="upload" class="w-4 h-4"></i>
+                    استيراد من JSON
+                    <input type="file" accept=".json" onchange="importJSON(event)" class="hidden">
+                </label>
+                <button onclick="openChangePasswordModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-gold-50 dark:hover:bg-amber-900/30 text-gold-600 dark:text-gold-400 text-xs font-extrabold flex items-center gap-1.5 border border-slate-200 dark:border-slate-700 transition">
+                    <i data-lucide="key-round" class="w-4 h-4"></i>
+                    تغيير كلمة المرور
+                </button>
+                <button onclick="confirmRestoreDefaults()" class="px-3.5 py-2 rounded-xl bg-red-50 dark:bg-red-900/20 hover:bg-red-100 text-red-600 dark:text-red-400 text-xs font-extrabold flex items-center gap-1.5 border border-red-200 dark:border-red-900/40 transition sm:mr-auto">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    استعادة البيانات الافتراضية
+                </button>
+            </div>
+
+            <!-- شريط بحث وفلترة داخل لوحة التحكم -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="admin-search" oninput="renderAdmin()" placeholder="بحث سريع داخل جدول الإدارة..." class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-2.5 pr-10 pl-3 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-royal-600">
+                </div>
+                <select id="admin-type-filter" onchange="renderAdmin()" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-royal-600">
+                    <option value="الكل">كل الأنواع</option>
+                    <option value="شاشة">شاشات</option>
+                    <option value="بطارية">بطاريات</option>
+                    <option value="فلاتة شحن">فلاتات شحن</option>
+                    <option value="غطاء خلفي / شاسيه">غطاء خلفي / شاسيه</option>
+                    <option value="كاميرات / قطع أخرى">كاميرات / قطع أخرى</option>
+                </select>
+                <select id="admin-brand-filter" onchange="renderAdmin()" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-royal-600">
+                    <option value="الكل">كل الماركات</option>
+                    <option value="Samsung">Samsung</option>
+                    <option value="iPhone">iPhone</option>
+                    <option value="Xiaomi">Xiaomi</option>
+                    <option value="Infinix">Infinix</option>
+                    <option value="Tecno">Tecno</option>
+                    <option value="itel">itel</option>
+                    <option value="Huawei">Huawei</option>
+                    <option value="Oppo/Realme">Oppo/Realme</option>
+                </select>
+            </div>
+
+            <!-- جدول الإدارة لسطح المكتب -->
+            <div class="hidden md:block bg-white dark:bg-slate-900 rounded-3xl shadow-soft border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+                <table class="w-full text-right">
+                    <thead class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200/80 dark:border-slate-700 text-slate-500 dark:text-slate-400 text-xs font-extrabold">
+                        <tr>
+                            <th class="py-3.5 px-4 w-28">الماركة</th>
+                            <th class="py-3.5 px-4 w-32">النوع</th>
+                            <th class="py-3.5 px-4">العنوان الأساسي والملاحظات</th>
+                            <th class="py-3.5 px-4">الموديلات المتوافقة</th>
+                            <th class="py-3.5 px-4 w-32 text-center">إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-table-body" class="divide-y divide-slate-100 dark:divide-slate-800">
+                        <!-- تُملأ برمجياً -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- بطاقات الإدارة للهاتف -->
+            <div id="admin-cards-list" class="grid grid-cols-1 gap-3 md:hidden">
+                <!-- تُملأ برمجياً -->
+            </div>
+
+            <div id="admin-empty" class="hidden text-center py-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/70 dark:border-slate-800">
+                <i data-lucide="database" class="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto mb-2"></i>
+                <p class="text-sm font-bold text-slate-500 dark:text-slate-400">لا توجد سجلات مطابقة</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= الفوتر الرسمي ================= -->
+    <footer class="mt-8 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/80 py-4 px-4">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400 font-bold">
+            <div class="flex items-center gap-1.5 text-center sm:text-right">
+                <i data-lucide="map-pin" class="w-4 h-4 text-gold-500 shrink-0"></i>
+                <span>مملكة الصيانة - طرطوس، المشبكة، غربي دوار الساعة جانب مجوهرات الخطيب</span>
+            </div>
+            <a href="tel:0930152141" class="flex items-center gap-1.5 text-royal-800 dark:text-gold-400 font-black hover:underline" dir="ltr">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+                <span>0930152141</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- ================= النوافذ المنبثقة (Modals) ================= -->
+    <div id="modal-backdrop" onclick="closeModal()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+    <div id="app-modal" class="fixed inset-x-0 bottom-0 sm:inset-0 sm:flex sm:items-center sm:justify-center z-50 hidden pointer-events-none p-0 sm:p-4">
+        <div class="pointer-events-auto w-full sm:max-w-lg max-h-[92vh] flex flex-col bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/70 shrink-0">
+                <h3 id="modal-title" class="text-base font-black text-royal-800 dark:text-white">عنوان النافذة</h3>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-slate-300 dark:hover:bg-slate-600 transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="p-5 overflow-y-auto">
+                <!-- يُملأ برمجياً -->
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار Toast أنيق -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] hidden bg-royal-900 dark:bg-gold-500 text-white dark:text-slate-900 px-4 py-2.5 rounded-2xl shadow-xl text-xs font-extrabold flex items-center gap-2 border border-gold-400/50">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 dark:text-slate-900"></i>
+        <span id="toast-msg">تم بنجاح</span>
+    </div>
+
+    <!-- ================= المنطق البرمجي ================= -->
+    <script>
+        const STORAGE_KEY = 'maintenance_kingdom_compat_admin_v1';
+
+        const PART_TYPES = [
+            { value: 'الكل', label: 'الكل', icon: 'layout-grid' },
+            { value: 'شاشة', label: 'شاشات', icon: 'smartphone' },
+            { value: 'بطارية', label: 'بطاريات', icon: 'battery-charging' },
+            { value: 'بوردة شحن', label: 'بوردات شحن', icon: 'usb' },
+            { value: 'كفر / ظهر', label: 'كفرات/ظهور', icon: 'layers' },
+            { value: 'فريم / قطعة أخرى', label: 'فريمات وقطع أخرى', icon: 'cpu' },
+        ];
+
+        const BRANDS = ['الكل', 'Samsung', 'iPhone', 'Xiaomi', 'Infinix', 'Tecno', 'itel', 'Huawei', 'Oppo/Realme'];
+
+        // البيانات الافتراضية الواقعية الغنية
+        const DEFAULT_COMPATIBILITIES = [
+            {
+                id: 1,
+                brand: 'Samsung',
+                type: 'شاشة',
+                title: 'شاشة A12 / A02s / A03s / M12',
+                models: ['Samsung A12', 'Samsung A12s', 'Samsung A02', 'Samsung A02s', 'Samsung A03', 'Samsung A03s', 'Samsung M12', 'Samsung F12'],
+                notes: 'متوفرة بنوعية STC بضمان التركيب للفنيين. تأكد من مطابقة الفلاتة للإصدار A125 / A127.'
+            },
+            {
+                id: 2,
+                brand: 'Samsung',
+                type: 'شاشة',
+                title: 'شاشة A13 / A23 / M23 (5G & 4G)',
+                models: ['Samsung A13 4G', 'Samsung A23 4G', 'Samsung M13', 'Samsung M23 5G', 'Samsung F23'],
+                notes: 'ملاحظة: شاشة A13 5G تختلف في الفلاتة عن نسخة 4G، بينما A33 شاشة AMOLED مختلفة.'
+            },
+            {
+                id: 3,
+                brand: 'Samsung',
+                type: 'شاشة',
+                title: 'شاشة A50 / A30s / A50s (بصمة)',
+                models: ['Samsung A50', 'Samsung A50s', 'Samsung A30s'],
+                notes: 'تدعم البصمة أسفل الشاشة في نسخ OLED الأصلية. يُنصح بتجربة البصمة قبل التثبيت.'
+            },
+            {
+                id: 4,
+                brand: 'Samsung',
+                type: 'بطارية',
+                title: 'بطارية EB-BA217ABY (5000mAh)',
+                models: ['Samsung A21s', 'Samsung A12', 'Samsung A13', 'Samsung M12', 'Samsung A02', 'Samsung A02s', 'Samsung A03s'],
+                notes: 'سعة 5000mAh أصلية بدارة حماية كاملة وتركيب مباشر.'
+            },
+            {
+                id: 5,
+                brand: 'Samsung',
+                type: 'فلاتة شحن',
+                title: 'فلاتة شحن Samsung A12 / A125 / A127',
+                models: ['Samsung A12 A125', 'Samsung A12 A127', 'Samsung M12 M127'],
+                notes: 'يرجى مطابقة رمز اللوحة (A125 أو A127) لضمان توافق الإشارة والمايك.'
+            },
+            {
+                id: 6,
+                brand: 'Xiaomi',
+                type: 'شاشة',
+                title: 'شاشة Redmi 9A / 9C / 10A / Poco C3',
+                models: ['Redmi 9A', 'Redmi 9C', 'Redmi 9i', 'Redmi 10A', 'Poco C3', 'Poco C31'],
+                notes: 'متوافقة بنسبة 100% بدون أي تعديل، تتوفر مع إطار أو بدون إطار.'
+            },
+            {
+                id: 7,
+                brand: 'Xiaomi',
+                type: 'شاشة',
+                title: 'شاشة Redmi Note 10 / 10S / Poco M5s',
+                models: ['Redmi Note 10 4G', 'Redmi Note 10S', 'Poco M5s'],
+                notes: 'شاشة AMOLED عالية السطوع، انتبه لعدم خلطها مع نسخة Note 10 5G (IPS).'
+            },
+            {
+                id: 8,
+                brand: 'Xiaomi',
+                type: 'بطارية',
+                title: 'بطارية BN57 / BN51 / BN5A',
+                models: ['Poco X3', 'Poco X3 NFC', 'Poco X3 Pro', 'Redmi Note 10 Pro', 'Redmi Note 9 Pro'],
+                notes: 'مقاس الكونكتر متوافق تماماً بين Poco X3 و X3 Pro، يفضل التحقق من رمز البطارية.'
+            },
+            {
+                id: 9,
+                brand: 'Xiaomi',
+                type: 'فلاتة شحن',
+                title: 'فلاتة شحن Redmi Note 10 / Note 10S',
+                models: ['Redmi Note 10 4G', 'Redmi Note 10S', 'Poco M5s'],
+                notes: 'تدعم الشحن السريع ونقل البيانات مع مايك أصلي.'
+            },
+            {
+                id: 10,
+                brand: 'Infinix',
+                type: 'شاشة',
+                title: 'شاشة Infinix Hot 10 / Tecno Spark 6',
+                models: ['Infinix Hot 10 (X682)', 'Infinix Note 8i', 'Tecno Spark 6 (KE7)', 'Tecno Camon 16'],
+                notes: 'شاشة قياس 6.78 بوصة، جودة STC أصلية بألوان ممتازة.'
+            },
+            {
+                id: 11,
+                brand: 'Tecno',
+                type: 'شاشة',
+                title: 'شاشة Smart 6 / Pop 5 / Spark Go 2022',
+                models: ['Infinix Smart 6 (X6511)', 'Tecno Pop 5', 'Tecno Pop 5 LTE', 'Tecno Spark Go 2022', 'itel A48'],
+                notes: 'تتوافق أغلب شاشات فئة 6.52 بوصة من Infinix و Tecno مع التأكد من موقع الكاميرا الأمامية.'
+            },
+            {
+                id: 12,
+                brand: 'Infinix',
+                type: 'بطارية',
+                title: 'بطارية BL-49GX / BL-49FX (5000mAh)',
+                models: ['Infinix Hot 10', 'Infinix Hot 11', 'Tecno Spark 6', 'Tecno Spark 7', 'Tecno Pova Neo'],
+                notes: 'بطارية عالية الثبات، نفس قياس الكونكتر والمساحة الداخلية.'
+            },
+            {
+                id: 13,
+                brand: 'iPhone',
+                type: 'شاشة',
+                title: 'شاشة iPhone 11 (Incell / STC)',
+                models: ['iPhone 11 (A2111)', 'iPhone 11 (A2221)', 'iPhone 11 (A2223)'],
+                notes: 'لا تتوافق مع iPhone XR بسبب اختلاف الفلاتة وقياسات الإضاءة. يدعم نقل True Tone.'
+            },
+            {
+                id: 14,
+                brand: 'iPhone',
+                type: 'شاشة',
+                title: 'شاشة iPhone 12 / 12 Pro (Soft OLED)',
+                models: ['iPhone 12', 'iPhone 12 Pro'],
+                notes: 'متوافقة 100% بين iPhone 12 و iPhone 12 Pro (نفس القياس ونفس الفلاتة).'
+            },
+            {
+                id: 15,
+                brand: 'iPhone',
+                type: 'بطارية',
+                title: 'بطارية iPhone 13 Pro Max (Zero Cycle)',
+                models: ['iPhone 13 Pro Max (A2484)', 'iPhone 13 Pro Max (A2643)'],
+                notes: 'تتوفر مع شريط لاصق أصلي؛ للحفاظ على نسبة الصحة يجب نقل فلاتة البطارية الأصلية.'
+            },
+            {
+                id: 16,
+                brand: 'Huawei',
+                type: 'شاشة',
+                title: 'شاشة Huawei Y6p / Honor 9A',
+                models: ['Huawei Y6p (MED-LX9)', 'Honor 9A (MOA-LX9N)'],
+                notes: 'توافق تام للشاشة واللمس والإطار.'
+            },
+            {
+                id: 17,
+                brand: 'Oppo/Realme',
+                type: 'شاشة',
+                title: 'شاشة Realme C11 / C12 / C15 / Oppo A15',
+                models: ['Realme C11 (2020)', 'Realme C12', 'Realme C15', 'Oppo A15', 'Oppo A16k'],
+                notes: 'يُفضل التأكد من إصدار C11 (2020 يختلف عن 2021).'
+            },
+            {
+                id: 18,
+                brand: 'itel',
+                type: 'بطارية',
+                title: 'بطارية BL-49CT / itel A48 / Vision 1',
+                models: ['itel A48', 'itel Vision 1', 'itel Vision 1 Pro', 'itel A49'],
+                notes: 'بطارية أصلية متوافقة مع أغلب أجهزة itel فئة 4000-5000mAh.'
+            },
+            {
+                id: 19,
+                brand: 'Samsung',
+                type: 'غطاء خلفي / شاسيه',
+                title: 'غطاء خلفي Samsung A52 / A52s',
+                models: ['Samsung A52 4G', 'Samsung A52 5G', 'Samsung A52s 5G'],
+                notes: 'مطابق تماماً بالأبعاد وفتحات الكاميرات، يأتي مع لاصق خلفي جاهز.'
+            },
+            {
+                id: 20,
+                brand: 'Xiaomi',
+                type: 'كاميرات / قطع أخرى',
+                title: 'زجاج كاميرا خلفية Redmi Note 11 / 11S',
+                models: ['Redmi Note 11 4G', 'Redmi Note 11S'],
+                notes: 'عدسة زجاجية عالية النقاء مع لاصق مسبق.'
+            }
+        ];
+
+        const defaultState = {
+            theme: 'light',
+            adminPass: '1234',
+            rememberAdmin: false,
+            compatibilities: DEFAULT_COMPATIBILITIES
+        };
+
+        let state = {};
+        let currentMode = 'public'; // 'public' | 'admin'
+        let isAdminAuthenticated = false;
+        let publicTypeFilter = 'الكل';
+        let publicBrandFilter = 'الكل';
+
+        // ================= حفظ وتحميل البيانات =================
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = {
+                        theme: parsed.theme || 'light',
+                        adminPass: parsed.adminPass || '1234',
+                        rememberAdmin: !!parsed.rememberAdmin,
+                        compatibilities: Array.isArray(parsed.compatibilities) ? parsed.compatibilities : DEFAULT_COMPATIBILITIES
+                    };
+                } else {
+                    state = JSON.parse(JSON.stringify(defaultState));
+                }
+            } catch (e) {
+                state = JSON.parse(JSON.stringify(defaultState));
+            }
+            if (state.rememberAdmin) isAdminAuthenticated = true;
+            applyTheme(state.theme);
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        // ================= الوضع الليلي والنهاري =================
+        function applyTheme(theme) {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (theme === 'dark') {
+                html.classList.add('dark');
+                if (icon) icon.setAttribute('data-lucide', 'sun');
+            } else {
+                html.classList.remove('dark');
+                if (icon) icon.setAttribute('data-lucide', 'moon');
+            }
+            lucide.createIcons();
+        }
+
+        function toggleTheme() {
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            saveState();
+            applyTheme(state.theme);
+        }
+
+        // ================= التبديل بين وضع العرض ولوحة التحكم =================
+        function toggleMode() {
+            if (currentMode === 'public') {
+                if (isAdminAuthenticated) {
+                    setMode('admin');
+                } else {
+                    openLoginModal();
+                }
+            } else {
+                setMode('public');
+            }
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            const publicView = document.getElementById('public-view');
+            const adminView = document.getElementById('admin-view');
+            const switchLabel = document.getElementById('mode-switch-label');
+            const switchIcon = document.getElementById('mode-switch-icon');
+
+            if (mode === 'admin') {
+                publicView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                switchLabel.textContent = 'وضع العرض';
+                switchIcon.setAttribute('data-lucide', 'eye');
+                renderAdmin();
+            } else {
+                adminView.classList.add('hidden');
+                publicView.classList.remove('hidden');
+                switchLabel.textContent = 'لوحة التحكم';
+                switchIcon.setAttribute('data-lucide', 'shield-check');
+                renderPublic();
+            }
+            lucide.createIcons();
+        }
+
+        // تسجيل الدخول للوحة التحكم
+        function openLoginModal() {
+            const html = `
+                <form onsubmit="submitLogin(event)" class="space-y-4">
+                    <div class="text-center py-2">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-royal-50 dark:bg-royal-900/50 text-royal-800 dark:text-gold-400 flex items-center justify-center mb-3 border border-royal-100 dark:border-royal-800">
+                            <i data-lucide="lock" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">أدخل كلمة مرور لوحة التحكم للمتابعة<br>(الافتراضية: <span class="font-black text-royal-700 dark:text-gold-400">1234</span>)</p>
+                    </div>
+                    <div>
+                        <input type="password" id="login-password" required autofocus placeholder="كلمة المرور..." class="w-full text-center tracking-widest bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3 text-base font-black focus:outline-none focus:ring-2 focus:ring-royal-600">
+                        <p id="login-error" class="hidden text-xs font-bold text-red-500 mt-1.5 text-center">كلمة المرور غير صحيحة!</p>
+                    </div>
+                    <label class="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer select-none justify-center">
+                        <input type="checkbox" id="login-remember" class="w-4 h-4 accent-royal-700 rounded">
+                        <span>حفظ الدخول على هذا الجهاز</span>
+                    </label>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-royal-800 to-royal-600 hover:from-royal-900 hover:to-royal-700 text-white font-extrabold shadow-md transition active:scale-[0.98]">
+                        دخول إلى لوحة التحكم
+                    </button>
+                </form>
+            `;
+            openModal('حماية لوحة التحكم', html);
+            setTimeout(() => document.getElementById('login-password')?.focus(), 100);
+        }
+
+        function submitLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById('login-password').value;
+            const remember = document.getElementById('login-remember').checked;
+            if (pass === state.adminPass) {
+                isAdminAuthenticated = true;
+                state.rememberAdmin = remember;
+                saveState();
+                closeModal();
+                setMode('admin');
+                showToast('تم الدخول إلى لوحة التحكم');
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            state.rememberAdmin = false;
+            saveState();
+            setMode('public');
+            showToast('تم قفل لوحة التحكم');
+        }
+
+        // ================= دوال البحث المرن وتمييز النص =================
+        function normalizeText(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/[\s\-_./،,()]+/g, '')
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه');
+        }
+
+        function highlightText(text, rawQuery) {
+            const safeText = escapeHtml(text);
+            const q = String(rawQuery || '').trim();
+            if (!q) return safeText;
+            const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            try {
+                const regex = new RegExp(`(${escapedQ})`, 'gi');
+                return safeText.replace(regex, '<mark class="bg-gold-400/90 text-slate-950 px-1 rounded-md font-black">$1</mark>');
+            } catch (e) {
+                return safeText;
+            }
+        }
+
+        function getTypeBadgeClass(type) {
+            switch (type) {
+                case 'شاشة': return 'bg-royal-50 text-royal-800 dark:bg-royal-900/50 dark:text-blue-300 border border-royal-200/80 dark:border-royal-800';
+                case 'بطارية': return 'bg-gold-50 text-gold-600 dark:bg-amber-900/30 dark:text-gold-400 border border-amber-200/80 dark:border-amber-800';
+                case 'بوردة شحن':
+                case 'فلاتة شحن': return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800';
+                case 'كفر / ظهر':
+                case 'غطاء خلفي / شاسيه': return 'bg-purple-50 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800';
+                default: return 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+            }
+        }
+
+        function getTypeIcon(type) {
+            switch (type) {
+                case 'شاشة': return 'smartphone';
+                case 'بطارية': return 'battery-charging';
+                case 'بوردة شحن':
+                case 'فلاتة شحن': return 'usb';
+                case 'كفر / ظهر':
+                case 'غطاء خلفي / شاسيه': return 'layers';
+                default: return 'cpu';
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // ================= 1. منطق الواجهة العامة =================
+        function renderPublicFilters() {
+            const typeBar = document.getElementById('public-type-filters');
+            typeBar.innerHTML = PART_TYPES.map(t => {
+                const active = publicTypeFilter === t.value;
+                return `<button onclick="setPublicType('${t.value}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition ${
+                    active
+                        ? 'bg-royal-800 text-white shadow-sm'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                }">
+                    <i data-lucide="${t.icon}" class="w-3.5 h-3.5 ${active ? 'text-gold-400' : ''}"></i>
+                    ${t.label}
+                </button>`;
+            }).join('');
+
+            const brandBar = document.getElementById('public-brand-filters');
+            brandBar.innerHTML = BRANDS.map(b => {
+                const active = publicBrandFilter === b;
+                return `<button onclick="setPublicBrand('${b}')" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition border ${
+                    active
+                        ? 'bg-gold-500 text-slate-900 border-gold-500 shadow-sm'
+                        : 'bg-white dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-gold-400'
+                }">${b}</button>`;
+            }).join('');
+        }
+
+        function setPublicType(val) {
+            publicTypeFilter = val;
+            renderPublicFilters();
+            renderPublic();
+        }
+
+        function setPublicBrand(val) {
+            publicBrandFilter = val;
+            renderPublicFilters();
+            renderPublic();
+        }
+
+        function clearPublicSearch() {
+            document.getElementById('public-search').value = '';
+            hideLiveDropdown();
+            renderPublic();
+            document.getElementById('public-search').focus();
+        }
+
+        function resetPublicFilters() {
+            document.getElementById('public-search').value = '';
+            publicTypeFilter = 'الكل';
+            publicBrandFilter = 'الكل';
+            hideLiveDropdown();
+            renderPublicFilters();
+            renderPublic();
+        }
+
+        function applyQuickSearch(term) {
+            const input = document.getElementById('public-search');
+            input.value = term;
+            onInstantSearchInput();
+            input.focus();
+        }
+
+        function hideLiveDropdown() {
+            const dd = document.getElementById('live-dropdown');
+            if (dd) dd.classList.add('hidden');
+        }
+
+        function selectFromDropdown(id, title) {
+            const input = document.getElementById('public-search');
+            input.value = title;
+            hideLiveDropdown();
+            renderPublic();
+            const card = document.getElementById(`compat-card-${id}`);
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                card.classList.add('ring-4', 'ring-gold-400/60');
+                setTimeout(() => card.classList.remove('ring-4', 'ring-gold-400/60'), 1400);
+            }
+        }
+
+        function onInstantSearchInput() {
+            const rawQ = document.getElementById('public-search').value || '';
+            const qNorm = normalizeText(rawQ);
+            renderPublic();
+
+            const dd = document.getElementById('live-dropdown');
+            if (!qNorm) {
+                dd.classList.add('hidden');
+                return;
+            }
+
+            const matches = state.compatibilities.filter(c =>
+                normalizeText(c.title).includes(qNorm)
+                || normalizeText(c.brand).includes(qNorm)
+                || normalizeText(c.type).includes(qNorm)
+                || normalizeText(c.notes).includes(qNorm)
+                || c.models.some(m => normalizeText(m).includes(qNorm))
+            ).slice(0, 8);
+
+            if (matches.length === 0) {
+                dd.innerHTML = `<div class="p-4 text-center text-xs font-bold text-slate-400">لا توجد اقتراحات مطابقة لـ "${escapeHtml(rawQ)}"</div>`;
+            } else {
+                dd.innerHTML = matches.map(c => `
+                    <button type="button" onclick="selectFromDropdown(${c.id}, '${escapeHtml(c.title).replace(/'/g, "\\'")}')" class="w-full text-right px-4 py-3 hover:bg-royal-50/70 dark:hover:bg-slate-800 flex items-center justify-between gap-3 transition">
+                        <div class="min-w-0 flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${getTypeBadgeClass(c.type)}">
+                                <i data-lucide="${getTypeIcon(c.type)}" class="w-4 h-4"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-black text-slate-900 dark:text-white truncate">${highlightText(c.title, rawQ)}</p>
+                                <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">${escapeHtml(c.brand)} • ${escapeHtml(c.type)} • ${c.models.slice(0, 3).join(' / ')}</p>
+                            </div>
+                        </div>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-gold-500 shrink-0"></i>
+                    </button>
+                `).join('');
+            }
+            dd.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function renderPublic() {
+            const rawQ = document.getElementById('public-search').value || '';
+            const qNorm = normalizeText(rawQ);
+            document.getElementById('public-search-clear').classList.toggle('hidden', rawQ.length === 0);
+
+            const grid = document.getElementById('public-grid');
+            const welcome = document.getElementById('public-welcome');
+            const empty = document.getElementById('public-empty');
+
+            // لا تُعرض أي نتائج أو بطاقات عندما يكون البحث فارغاً
+            if (!qNorm) {
+                grid.innerHTML = '';
+                empty.classList.add('hidden');
+                welcome.classList.remove('hidden');
+                document.getElementById('public-results-count').textContent = 'بانتظار البحث';
+                lucide.createIcons();
+                return;
+            }
+
+            welcome.classList.add('hidden');
+
+            const filtered = state.compatibilities.filter(c => {
+                const matchType = publicTypeFilter === 'الكل' || c.type === publicTypeFilter;
+                const matchBrand = publicBrandFilter === 'الكل' || c.brand === publicBrandFilter;
+                if (!matchType || !matchBrand) return false;
+                return normalizeText(c.title).includes(qNorm)
+                    || normalizeText(c.brand).includes(qNorm)
+                    || normalizeText(c.type).includes(qNorm)
+                    || normalizeText(c.notes).includes(qNorm)
+                    || c.models.some(m => normalizeText(m).includes(qNorm));
+            });
+
+            document.getElementById('public-results-count').textContent = `تم العثور على ${filtered.length} نتائج فوراً`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(c => {
+                return `
+                <article id="compat-card-${c.id}" class="animate-fade-in bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-5 shadow-card border border-slate-200/80 dark:border-slate-800 hover:border-royal-500/60 dark:hover:border-gold-500/50 transition flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <!-- الرأس: الأيقونة + الماركة + النوع -->
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${getTypeBadgeClass(c.type)}">
+                                    <i data-lucide="${getTypeIcon(c.type)}" class="w-5 h-5"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-royal-800 dark:text-gold-400 border border-slate-200 dark:border-slate-700">${escapeHtml(c.brand)}</span>
+                                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md ${getTypeBadgeClass(c.type)}">${escapeHtml(c.type)}</span>
+                                    </div>
+                                    <h3 class="text-sm sm:text-[15px] font-black text-slate-900 dark:text-white mt-1 leading-snug">${highlightText(c.title, rawQ)}</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- شارات الموديلات المتوافقة -->
+                        <div class="flex flex-wrap gap-1.5">
+                            ${c.models.map(m => {
+                                const isMatch = qNorm && normalizeText(m).includes(qNorm);
+                                return `<span class="px-2.5 py-1 rounded-xl text-xs font-bold transition ${
+                                    isMatch
+                                        ? 'bg-gold-400 text-slate-950 shadow-sm ring-2 ring-gold-500/50'
+                                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
+                                }">${highlightText(m, rawQ)}</span>`;
+                            }).join('')}
+                        </div>
+
+                        <!-- الملاحظات الفنية -->
+                        ${c.notes ? `
+                        <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-3 border border-slate-200/60 dark:border-slate-700/60 flex items-start gap-2">
+                            <i data-lucide="info" class="w-4 h-4 text-gold-500 shrink-0 mt-0.5"></i>
+                            <p class="text-[11px] sm:text-xs font-semibold text-slate-600 dark:text-slate-300 leading-relaxed">${highlightText(c.notes, rawQ)}</p>
+                        </div>` : ''}
+                    </div>
+
+                    <!-- زر النسخ السريع للواتساب -->
+                    <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <button onclick="copyCompatById(${c.id})" class="w-full py-2.5 px-3 rounded-xl bg-royal-50 hover:bg-royal-100 dark:bg-royal-900/40 dark:hover:bg-royal-900/70 text-royal-800 dark:text-gold-400 text-xs font-extrabold flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            نسخ سريع لمشاركته على واتساب
+                        </button>
+                    </div>
+                </article>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function copyCompatById(id) {
+            const c = state.compatibilities.find(x => x.id === id);
+            if (!c) return;
+            const lines = [
+                `👑 مملكة الصيانة - دليل التوافقات`,
+                `• النوع: ${c.type} (${c.brand})`,
+                `• المجموعة: ${c.title}`,
+                `• الموديلات المتوافقة: ${c.models.join(' / ')}`,
+                c.notes ? `• ملاحظات فنية: ${c.notes}` : null,
+                `📍 طرطوس - المشبكة | 0930152141`
+            ].filter(Boolean).join('\n');
+
+            const temp = document.createElement('textarea');
+            temp.value = lines;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('تم نسخ التوافق بنجاح للمشاركة!');
+        }
+
+        // ================= 2. منطق لوحة التحكم (Admin) =================
+        function renderAdminStats() {
+            const list = state.compatibilities;
+            const screens = list.filter(c => c.type === 'شاشة').length;
+            const batteries = list.filter(c => c.type === 'بطارية').length;
+            const others = list.length - screens - batteries;
+
+            document.getElementById('stat-total').textContent = list.length;
+            document.getElementById('stat-screens').textContent = screens;
+            document.getElementById('stat-batteries').textContent = batteries;
+            document.getElementById('stat-others').textContent = others;
+        }
+
+        function renderAdmin() {
+            renderAdminStats();
+            const rawQ = document.getElementById('admin-search').value || '';
+            const qNorm = normalizeText(rawQ);
+            const tFilter = document.getElementById('admin-type-filter').value;
+            const bFilter = document.getElementById('admin-brand-filter').value;
+
+            const filtered = state.compatibilities.filter(c => {
+                const matchT = tFilter === 'الكل' || c.type === tFilter;
+                const matchB = bFilter === 'الكل' || c.brand === bFilter;
+                const matchQ = !qNorm
+                    || normalizeText(c.title).includes(qNorm)
+                    || normalizeText(c.brand).includes(qNorm)
+                    || normalizeText(c.type).includes(qNorm)
+                    || c.models.some(m => normalizeText(m).includes(qNorm));
+                return matchT && matchB && matchQ;
+            });
+
+            const tbody = document.getElementById('admin-table-body');
+            const cards = document.getElementById('admin-cards-list');
+            const empty = document.getElementById('admin-empty');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                cards.innerHTML = '';
+                empty.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+            empty.classList.add('hidden');
+
+            // جدول سطح المكتب
+            tbody.innerHTML = filtered.map(c => `
+                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                    <td class="py-3.5 px-4 font-extrabold text-xs text-royal-800 dark:text-gold-400">${escapeHtml(c.brand)}</td>
+                    <td class="py-3.5 px-4">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${getTypeBadgeClass(c.type)}">${escapeHtml(c.type)}</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <p class="text-sm font-extrabold text-slate-900 dark:text-white">${escapeHtml(c.title)}</p>
+                        ${c.notes ? `<p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${escapeHtml(c.notes)}</p>` : ''}
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <div class="flex flex-wrap gap-1 max-w-xs">
+                            ${c.models.slice(0, 4).map(m => `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-300">${escapeHtml(m)}</span>`).join('')}
+                            ${c.models.length > 4 ? `<span class="px-2 py-0.5 rounded-md bg-royal-50 dark:bg-royal-900/40 text-[11px] font-bold text-royal-700 dark:text-gold-400">+${c.models.length - 4}</span>` : ''}
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <div class="flex items-center justify-center gap-1">
+                            <button onclick="openCompatModal(${c.id})" class="p-2 rounded-lg text-slate-500 hover:text-royal-700 hover:bg-royal-50 dark:hover:bg-slate-800 transition" title="تعديل">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="copyCompatById(${c.id})" class="p-2 rounded-lg text-slate-500 hover:text-gold-600 hover:bg-gold-50 dark:hover:bg-slate-800 transition" title="نسخ">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="confirmDeleteCompat(${c.id})" class="p-2 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition" title="حذف">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            // بطاقات الهاتف
+            cards.innerHTML = filtered.map(c => `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-card border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-royal-800 dark:text-gold-400">${escapeHtml(c.brand)}</span>
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md ${getTypeBadgeClass(c.type)}">${escapeHtml(c.type)}</span>
+                            </div>
+                            <h4 class="text-sm font-black text-slate-900 dark:text-white mt-1">${escapeHtml(c.title)}</h4>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1">
+                        ${c.models.map(m => `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-300">${escapeHtml(m)}</span>`).join('')}
+                    </div>
+                    <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <button onclick="openCompatModal(${c.id})" class="px-3 py-1.5 rounded-xl bg-royal-50 dark:bg-royal-900/40 text-royal-700 dark:text-blue-300 text-xs font-bold flex items-center gap-1">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i> تعديل
+                        </button>
+                        <button onclick="copyCompatById(${c.id})" class="px-3 py-1.5 rounded-xl bg-gold-50 dark:bg-amber-900/20 text-gold-600 dark:text-gold-400 text-xs font-bold flex items-center gap-1">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ
+                        </button>
+                        <button onclick="confirmDeleteCompat(${c.id})" class="px-3 py-1.5 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-xs font-bold flex items-center gap-1">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> حذف
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // نموذج إضافة / تعديل توافق
+        function openCompatModal(editId = null) {
+            const item = editId ? state.compatibilities.find(c => c.id === editId) : null;
+            const typeOptions = ['شاشة', 'بطارية', 'فلاتة شحن', 'غطاء خلفي / شاسيه', 'كاميرات / قطع أخرى'];
+            const brandOptions = BRANDS.filter(b => b !== 'الكل');
+
+            const html = `
+                <form onsubmit="saveCompat(event, ${editId || 'null'})" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-600 dark:text-slate-300 mb-1.5">نوع القطعة</label>
+                            <select id="f-type" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-royal-600">
+                                ${typeOptions.map(t => `<option value="${t}" ${item && item.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-600 dark:text-slate-300 mb-1.5">الماركة</label>
+                            <select id="f-brand" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-royal-600">
+                                ${brandOptions.map(b => `<option value="${b}" ${item && item.brand === b ? 'selected' : ''}>${b}</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 dark:text-slate-300 mb-1.5">عنوان / اسم التوافق الأساسي</label>
+                        <input type="text" id="f-title" required value="${item ? escapeHtml(item.title) : ''}" placeholder="مثال: شاشة A12 / A02s / A03s" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-royal-600">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 dark:text-slate-300 mb-1.5">الموديلات المتوافقة (افصل بفاصلة أو سطر جديد)</label>
+                        <textarea id="f-models" rows="3" required placeholder="Samsung A12&#10;Samsung A02s&#10;Samsung A03s" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-royal-600">${item ? escapeHtml(item.models.join('\n')) : ''}</textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 dark:text-slate-300 mb-1.5">ملاحظات فنية (اختياري)</label>
+                        <textarea id="f-notes" rows="2" placeholder="مثال: شاشة STC بضمان التركيب للفنيين، أو فروقات الإطار/البصمة..." class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-royal-600">${item && item.notes ? escapeHtml(item.notes) : ''}</textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-royal-800 to-royal-600 hover:from-royal-900 hover:to-royal-700 text-white font-extrabold shadow-md transition active:scale-[0.98]">
+                        ${item ? 'حفظ التعديلات' : 'إضافة التوافق'}
+                    </button>
+                </form>
+            `;
+            openModal(item ? 'تعديل التوافق' : 'إضافة توافق جديد', html);
+        }
+
+        function saveCompat(e, editId) {
+            e.preventDefault();
+            const type = document.getElementById('f-type').value;
+            const brand = document.getElementById('f-brand').value;
+            const title = document.getElementById('f-title').value.trim();
+            const rawModels = document.getElementById('f-models').value;
+            const notes = document.getElementById('f-notes').value.trim();
+
+            const models = rawModels.split(/[\n،,/]+/).map(m => m.trim()).filter(Boolean);
+            if (models.length === 0) return;
+
+            if (editId) {
+                const idx = state.compatibilities.findIndex(c => c.id === editId);
+                if (idx !== -1) state.compatibilities[idx] = { id: editId, brand, type, title, models, notes };
+                showToast('تم تعديل التوافق بنجاح');
+            } else {
+                state.compatibilities.unshift({ id: Date.now(), brand, type, title, models, notes });
+                showToast('تمت إضافة التوافق الجديد');
+            }
+            saveState();
+            closeModal();
+            renderAdmin();
+        }
+
+        // تأكيد الحذف (بديل عن confirm())
+        function confirmDeleteCompat(id) {
+            const item = state.compatibilities.find(c => c.id === id);
+            if (!item) return;
+            const html = `
+                <div class="text-center space-y-4 py-2">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-red-50 dark:bg-red-900/30 text-red-600 flex items-center justify-center">
+                        <i data-lucide="trash-2" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-sm font-bold text-slate-700 dark:text-slate-200">هل أنت متأكد من حذف التوافق:<br><span class="font-black text-royal-800 dark:text-gold-400">"${escapeHtml(item.title)}"</span>؟</p>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="closeModal()" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-bold">إلغاء</button>
+                        <button onclick="deleteCompat(${id})" class="py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold">نعم، احذف</button>
+                    </div>
+                </div>
+            `;
+            openModal('تأكيد الحذف', html);
+        }
+
+        function deleteCompat(id) {
+            state.compatibilities = state.compatibilities.filter(c => c.id !== id);
+            saveState();
+            closeModal();
+            renderAdmin();
+            showToast('تم حذف التوافق');
+        }
+
+        // تغيير كلمة مرور لوحة التحكم
+        function openChangePasswordModal() {
+            const html = `
+                <form onsubmit="submitChangePassword(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 dark:text-slate-300 mb-1.5">كلمة المرور الحالية</label>
+                        <input type="password" id="cp-old" required class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-royal-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 dark:text-slate-300 mb-1.5">كلمة المرور الجديدة</label>
+                        <input type="password" id="cp-new" required minlength="3" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-royal-600">
+                    </div>
+                    <p id="cp-err" class="hidden text-xs font-bold text-red-500">كلمة المرور الحالية غير صحيحة</p>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-slate-900 font-black shadow-md transition">حفظ كلمة المرور الجديدة</button>
+                </form>
+            `;
+            openModal('تغيير كلمة مرور لوحة التحكم', html);
+        }
+
+        function submitChangePassword(e) {
+            e.preventDefault();
+            const oldP = document.getElementById('cp-old').value;
+            const newP = document.getElementById('cp-new').value.trim();
+            if (oldP !== state.adminPass) {
+                document.getElementById('cp-err').classList.remove('hidden');
+                return;
+            }
+            state.adminPass = newP;
+            saveState();
+            closeModal();
+            showToast('تم تحديث كلمة المرور بنجاح');
+        }
+
+        // تصدير واستيراد JSON واستعادة الافتراضي
+        function exportJSON() {
+            const blob = new Blob([JSON.stringify(state.compatibilities, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `مملكة-الصيانة-توافقات-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('تم تصدير ملف النسخة الاحتياطية');
+        }
+
+        function importJSON(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (!Array.isArray(data)) throw new Error('Invalid format');
+                    state.compatibilities = data.map((item, idx) => ({
+                        id: item.id || Date.now() + idx,
+                        brand: item.brand || 'Samsung',
+                        type: item.type || 'شاشة',
+                        title: item.title || 'توافق مستورد',
+                        models: Array.isArray(item.models) ? item.models : [],
+                        notes: item.notes || ''
+                    }));
+                    saveState();
+                    renderAdmin();
+                    showToast(`تم استيراد ${state.compatibilities.length} توافق بنجاح`);
+                } catch (err) {
+                    showToast('خطأ: ملف JSON غير صالح');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function confirmRestoreDefaults() {
+            const html = `
+                <div class="text-center space-y-4 py-2">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-50 dark:bg-amber-900/30 text-gold-600 flex items-center justify-center">
+                        <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-sm font-bold text-slate-700 dark:text-slate-200">هل تريد استعادة التوافقات الافتراضية؟ سيتم استبدال القائمة الحالية.</p>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="closeModal()" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-bold">إلغاء</button>
+                        <button onclick="restoreDefaults()" class="py-2.5 rounded-xl bg-royal-800 hover:bg-royal-900 text-white text-sm font-extrabold">نعم، استعادة</button>
+                    </div>
+                </div>
+            `;
+            openModal('استعادة البيانات الافتراضية', html);
+        }
+
+        function restoreDefaults() {
+            state.compatibilities = JSON.parse(JSON.stringify(DEFAULT_COMPATIBILITIES));
+            saveState();
+            closeModal();
+            renderAdmin();
+            showToast('تمت استعادة البيانات الافتراضية');
+        }
+
+        // ================= دوال المودال والإشعارات =================
+        function openModal(title, html) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = html;
+            document.getElementById('modal-backdrop').classList.remove('hidden');
+            document.getElementById('app-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            document.getElementById('modal-backdrop').classList.add('hidden');
+            document.getElementById('app-modal').classList.add('hidden');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        // تشغيل التطبيق عند اكتمال التحميل
+        window.onload = function () {
+            loadState();
+            renderPublicFilters();
+            renderPublic();
+            lucide.createIcons();
+
+            // إغلاق القائمة المنسدلة عند النقر خارج شريط البحث
+            document.addEventListener('click', function (e) {
+                const wrapper = document.getElementById('instant-search-wrapper');
+                if (wrapper && !wrapper.contains(e.target)) {
+                    hideLiveDropdown();
+                }
+            });
+        };
+    </script>
+</body>
+</html>
